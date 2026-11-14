@@ -1,0 +1,35 @@
+{
+  "name": "heysteff-ai-agent-starter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente de IA que contesta por WhatsApp, Instagram, Messenger, SMS y correo con la API de heysteff.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/heysteff-com/ai-agent-starter.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.0",
+    "@heysteff/sdk": "^0.6.0",
+    "ai": "^7.0.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.1.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
