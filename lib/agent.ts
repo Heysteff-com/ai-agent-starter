@@ -65,7 +65,23 @@ const NON_MESSAGING_CHANNELS = new Set(['shopify']);
  * pausado (alguien del equipo tiene la conversación, o un flujo la está
  * atendiendo), no contesta.
  */
-export async function handleWebhookEvent(
+// Agrupa entregas simultáneas en esta instancia. La clave de envío sigue
+// cubriendo reintentos posteriores y otras instancias del servidor.
+const running = new Map<string, Promise<AgentOutcome>>();
+export function handleWebhookEvent(
+  event: WebhookEvent<MessageWebhookData>,
+  deps: AgentDeps,
+): Promise<AgentOutcome> {
+  if (event.event !== 'message:received' || event.data.bot_paused) return processEvent(event, deps);
+  const key = JSON.stringify([event.data.conversation_id, event.data.message_id]);
+  const pending = running.get(key);
+  if (pending) return pending;
+  const work = processEvent(event, deps).finally(() => running.delete(key));
+  running.set(key, work);
+  return work;
+}
+
+async function processEvent(
   event: WebhookEvent<MessageWebhookData>,
   deps: AgentDeps,
 ): Promise<AgentOutcome> {
