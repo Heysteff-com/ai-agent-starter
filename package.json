@@ -9,6 +9,7 @@
     "url": "git+https://github.com/heysteff-com/ai-agent-starter.git"
   },
   "scripts": {
+    "test": "tsc --skipLibCheck --target es2022 --module commonjs --outDir .test-build lib/agent.ts && node --test tests/*.test.cjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
